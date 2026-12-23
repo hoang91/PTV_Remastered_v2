@@ -1,0 +1,43 @@
+﻿# Unity 6
+client_unity/Library/
+client_unity/Temp/
+client_unity/Obj/
+client_unity/Build/
+client_unity/Builds/
+client_unity/Logs/
+client_unity/UserSettings/
+client_unity/MemoryCaptures/
+client_unity/Recordings/
+*.csproj
+*.unityproj
+*.sln.DotSettings.user
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Giữ lại .sln/.csproj thật của server_dotnet
+!server_dotnet/**/*.csproj
+!server_dotnet/*.sln
+
+# .NET 9 & C++ AssetConverter build outputs
+server_dotnet/**/bin/
+server_dotnet/**/obj/
+tools/AssetConverter/bin/
+tools/AssetConverter/obj/
+tools/PtvAssetPipeline/**/bin/
+tools/PtvAssetPipeline/**/obj/
+
+# Runtime DB, logs, encrypted build packs
+*.db
+*.db-wal
+*.db-shm
+qa_reports/
+*.ptvpak
+.vs/
+.idea/

@@ -19,7 +19,7 @@ Tệp này dùng để bạn mở **một cuộc hội thoại (chat) hoàn toà
   - **Unity 6:** `C:\Program Files\Unity\Hub\Editor\6000.0.85f2\Editor\Unity.exe`
   - **.NET SDK:** `.NET 9` (`dotnet`)
   - **C++ Compiler:** MSVC v145 x64 (`tools/AssetConverter/build.bat`)
-  - **Python 3 + Pillow** (cho 1 asset cooker duy nhất)
+  - **Asset & Data Pipeline:** `.NET 9` Console CLI (`tools/PtvAssetPipeline`, dùng chung `PtvCoordMath` & `Microsoft.Data.Sqlite`; thay cho Python WindowsApps do AppExecutionAlias bị sandbox chặn)
 
 ---
 

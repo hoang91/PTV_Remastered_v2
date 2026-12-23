@@ -48,20 +48,18 @@
   - Chưa cần hiển thị UI khi click vào từng NPC; đẩy cụm HUD đáy `800px` + `C/V/S` + Chat + Settings sang **Chặng 1B**.
 - **Trạng thái:** `ACCEPTED BY USER`.
 
-### ADR-005 (v2): Hợp Đồng Core Multi-Map, Loại Bỏ Legacy ID `3`, Bit-Packing `SpatialHashGrid` & Typed Commands
-- **Phát hiện thực tế (ChatGPT Round #1 + Kiểm toán bổ sung của Antigravity):**
-  1. `ZoneWorld.cs:168-170` dùng `mapId == 0 ? _config.MapId : mapId` — **lỗi P0** làm `MapId = 0` (GM Room) bị nuốt thành Ricarten!
-  2. `PtvWorldConstants.cs:17` đang chứa hằng legacy `MapIdRicartenTown = 3`, lan sang `ZoneConfig.cs:10`, `PlayerEntity.cs:18`, `ZoneWorld.cs:371,491`.
-  3. `SpatialHashGrid.cs:43-46` không chứa `mapId` trong `PackCellKey`, gây ra **bug ẩn** tại `ZoneWorld.cs:583` (`isCrowded` đếm lẫn người chơi từ map khác trùng tọa độ cục bộ `(0,0)`!).
-  4. `GatewayServer.cs:553-570` có race khi `AttachSessionAsync` thất bại sau khi đã đổi `record.CurrentSessionId` & đóng `oldSock`.
-- **Quyết định nâng cấp (`ADR-005 v2`):**
-  1. **Chấp nhận sửa có kiểm soát `PTV.Core.Shared/World/PtvWorldConstants.cs`** (giữ nguyên 100% binary wire format, đồng bộ SHA-256 2 chiều với Unity): đặt hệ Map ID mới sạch `MapIdGmRoom = 0`, `MapIdRicartenTown = 1`, `MapIdPillaiTown = 2`.
-  2. **`ZoneWorld.EnqueueSpawn` dùng `ushort? mapId = null`** (cộng overload tường minh), bỏ hoàn toàn sentinel `0`.
-  3. **`ZoneConfig` dùng `ZoneMapBounds` Registry fail-closed:** map lạ không tồn tại trong Registry bị **từ chối tường minh**, không fallback im lặng về Ricarten.
-  4. **`SpatialHashGrid.PackCellKey(ushort mapId, int cx, int cz)`:** đóng gói `((long)mapId << 48) | ((long)(uint)(cx & 0xFFFFFF) << 24) | (uint)(cz & 0xFFFFFF)` — 1 lưới duy nhất, 0 chi phí quản lý đa lưới, cô lập `O(1)` 100% giữa các map, diệt bug `CrowdThreshold`!
-  5. **Typed Commands có trần hàng đợi (`MaxPendingCommands`):** bỏ `EnqueueZoneAction(Action<...>)` tùy ý; tuyệt đối không chạy DB/network I/O trong `OnStepTick`; `TransferMap` thu hồi `VisiblePeers` **2 chiều** nguyên tử trong 1 tick + tăng `uint TransferEpoch`; kiểm tra `listener.CurrentMapId == actor.CurrentMapId` trong `BroadcastPendingActions` & `DespawnEntityInternal`.
-  6. **`GatewayServer` Session Ownership:** `AllowRawHelloAuth` (ép `false` trên `ServerHost`), `long BindingVersion`, sửa race `AttachSessionAsync` tại L553-570, phân tách 3 sự kiện `TransportDisconnected` / `LogoutToCharSelect` / `SessionTerminated`, thứ tự chuyển map `LockMove → Commit DB → Atomic Zone Transfer → TransferAck`.
-- **Trạng thái:** `UPDATED IN ROUND #1 -> AWAITING GPT ROUND #2`.
+### ADR-005 (v3): Hợp Đồng Core Multi-Map, `B1` (`BindingVersion` + `AttachLease`), `B2` (`state_version` + Hàng Đợi 2 Làn) & `SeenByPeers`
+- **Phát hiện thực tế (ChatGPT Round #1–#2 + Kiểm toán bổ sung của Antigravity):**
+  1. `ZoneWorld.cs:168-170` dùng `mapId == 0 ? _config.MapId : mapId` — **lỗi P0** nuốt `MapId = 0` (GM Room); `PtvWorldConstants.cs:17` chứa legacy `3`; `GatewayServer.cs:518-525` gửi `HelloAuthRes` trước khi Zone spawn xong.
+  2. `ZoneWorld.cs:173-182, 386-398` (B1): `ct.Register` rò rỉ registration, hủy sau enqueue vẫn áp dụng `SessionId` vào Zone, 2 resume đồng thời có thể đảo thứ tự vào Zone, và `ZoneWorld.cs:297-313` (Anti-Cheat despawn) có thể tạo race `!attached.Found`.
+  3. Khoảng trống sau commit (B2): nếu hàng đợi từ chối sau DB commit chuyển map, Resume đọc Zone cũ còn logout ghi đè DB mới; cần tách `Server ACK` với `Client Loaded`.
+  4. `SpatialHashGrid.cs:43-46` thiếu `mapId` gây bug `CrowdThreshold` tại `ZoneWorld.cs:583`, và chuyển map cần thu hồi cả người nhìn 1 chiều do Top-K.
+- **Quyết định nâng cấp (`ADR-005 v3`):**
+  1. **Map ID sạch & Spawn Fail-Closed (A):** Cập nhật `PtvWorldConstants.cs` (`0=GM Room, 1=Ricarten, 2=Pillai`, giữ nguyên wire format, SHA-256 2 chiều với Unity); `ZoneWorld` kiểm tra `DefaultMapId` & `DefaultSpawnLocal` lúc khởi động; `EnqueueSpawn` dùng `ushort? mapId = null`; `ZoneMapBounds` Registry từ chối map lạ; `GatewayServer` đợi `SpawnAsync` (timeout ngắn) trước khi gửi success và thu hồi slot nếu lỗi; đồng bộ `CatalogVersion` khi xác thực.
+  2. **Quyền sở hữu phiên `B1`:** `long BindingVersion` đơn điệu trên cả `LogicalPlayerSession` & `PlayerEntity` + `AttachLease` CAS (`Pending -> Applied | Cancelled`) tại 1 điểm quyết định duy nhất trong `ZoneWorld.DrainCommands` + `using CancellationTokenRegistration` + compensating `DetachSession(entityId, sessionId, bindingVersion)` khi hủy sau apply + từ chối `bindingVersion <= entity.BindingVersion`.
+  3. **Hội tụ chuyển map `B2`:** Thêm cột `state_version` đơn điệu vào `characters` (mọi lưu thường kỳ/logout dùng `WHERE id=@id AND state_version=@ver`); tách 2 làn hàng đợi `_controlQueue` vs `_inputQueue`; máy trạng thái 5 bước `LockForTransferAsync -> DB Commit (re-read nếu bất định) -> CommitTransferAsync (retry hoặc terminate không lưu vị trí cũ) -> ZoneTransferAck(epoch) -> đợi ZoneTransferReadyAck(epoch)` trước khi mở khóa di chuyển.
+  4. **Cô lập không gian & Top-K 1 chiều (C):** `SpatialHashGrid.PackCellKey(ushort mapId, int cx, int cz)` (16/24/24 kẹp `[-1_000_000, +1_000_000]`, cập nhật cả `QueryNeighborhood` & `CountNeighborhood`) + tập đảo `SeenByPeers` (`O(1)` amortized) để `Despawn`/`TransferMap` thu hồi 100% người nhìn 1 chiều ngay trong tick.
+- **Trạng thái:** `UPDATED IN ROUND #2 -> AWAITING GPT ROUND #3 CONSENSUS`.
 
 ### ADR-006 (v2): Quản Trị 2-AI (`Google Antigravity ↔ ChatGPT`) & Tham Chiếu Trực Tiếp `game.exe`
 - **Cập nhật theo lệnh người dùng (`2026-12-23`):** **Loại bỏ `Claude.Agent.md`** khỏi dự án; chuyển sang mô hình **2-AI tinh gọn**:
@@ -74,7 +72,7 @@
 
 ## 3. Bẫy Kỹ Thuật & Phát Hiện Thực Nghiệm (Watchlist Cho Mọi Agent)
 
-1. **`office.smd` (Chess Room — Map `0`) có `29 bytes` EOF drift:** Đã chạy thử `ptv_asset_converter.exe convert-stage`: `pilai.smd` đạt `0-byte drift`, nhưng `office.smd` báo `[FAIL] Terrain EOF drift = 29 bytes` (vì `convert-stage` dùng `strictZeroDrift = true` trong khi `batch-cook-stages` dùng `false`). Phải kiểm tra 29 byte cuối của `office.smd` và xử lý an toàn ở Bước `1A.2` mà vẫn giữ `17/17` test C++ PASS.
+1. **`office.smd` (Chess Room — Map `0`) có `29 bytes` đuôi trùng lặp chưa truncate (ĐÃ GIẢI MÃ FORENSIC 100%):** Đọc trực tiếp `office.smd` (`475.698B`) & `ImportSMDFile.cpp:357-396`: trình đọc gốc dừng đúng tại offset `475.669` sau 676 ô `aaArea`; 29 byte dư `475.669..475.697` **trùng khớp từng bit 100%** với `475.640..475.668` (`00` + 7 uint32 `847, 878, 879, 910, 911, 942, 943`) do tool gốc ghi đè file ngắn hơn 29B mà không truncate. Giữ `strictZeroDrift = true`, ở Bước `1A.2` chỉ thêm kiểm chứng đuôi trùng lặp tường minh `--allow-untruncated-eof-tail` (từ chối mọi rác ngẫu nhiên / file cắt cụt, có unit test chứng minh).
 2. **Dữ liệu NPC thực tế `30/28` (dump `GameDB.sql`) vs `31/29` (live server `ClanWarehouseHandler.cpp`):**
    - Dump `GameDB.sql`: Ricarten có `30` NPC bật (`30` distinct, `0` FK hỏng), Pillai có `28` NPC bật (`27` distinct, trùng `IDNPC 76` `Phillai Guard` ở Row 39 & 45, `0` FK hỏng).
    - `ClanWarehouseHandler.cpp:102-105` tự seed thêm **`Clan Warehouse Keeper`** (`EventType = 32`, `Bcn06.INI`) vào cả Ricarten (`-9, 206, -17124, Angle=1898`) lẫn Pillai (`1300, 566, 74983, Angle=5650`). Cần đối chiếu trực tiếp với `game.exe` khi vào `1A.4`/`1A.6` để chốt `30/28` hay `31/29`.
