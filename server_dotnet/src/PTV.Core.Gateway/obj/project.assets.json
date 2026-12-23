@@ -1,0 +1,118 @@
+{
+  "version": 3,
+  "targets": {
+    "net9.0": {
+      "PTV.Core.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/PTV.Core.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PTV.Core.Shared.dll": {}
+        }
+      },
+      "PTV.Core.Zone/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "PTV.Core.Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PTV.Core.Zone.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PTV.Core.Zone.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PTV.Core.Shared/1.0.0": {
+      "type": "project",
+      "path": "../PTV.Core.Shared/PTV.Core.Shared.csproj",
+      "msbuildProject": "../PTV.Core.Shared/PTV.Core.Shared.csproj"
+    },
+    "PTV.Core.Zone/1.0.0": {
+      "type": "project",
+      "path": "../PTV.Core.Zone/PTV.Core.Zone.csproj",
+      "msbuildProject": "../PTV.Core.Zone/PTV.Core.Zone.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net9.0": [
+      "PTV.Core.Shared >= 1.0.0",
+      "PTV.Core.Zone >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\HoangCao\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\PTV_Remastered_v2\\server_dotnet\\src\\PTV.Core.Gateway\\PTV.Core.Gateway.csproj",
+      "projectName": "PTV.Core.Gateway",
+      "projectPath": "C:\\PTV_Remastered_v2\\server_dotnet\\src\\PTV.Core.Gateway\\PTV.Core.Gateway.csproj",
+      "packagesPath": "C:\\Users\\HoangCao\\.nuget\\packages\\",
+      "outputPath": "C:\\PTV_Remastered_v2\\server_dotnet\\src\\PTV.Core.Gateway\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\HoangCao\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net9.0"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "projectReferences": {
+            "C:\\PTV_Remastered_v2\\server_dotnet\\src\\PTV.Core.Shared\\PTV.Core.Shared.csproj": {
+              "projectPath": "C:\\PTV_Remastered_v2\\server_dotnet\\src\\PTV.Core.Shared\\PTV.Core.Shared.csproj"
+            },
+            "C:\\PTV_Remastered_v2\\server_dotnet\\src\\PTV.Core.Zone\\PTV.Core.Zone.csproj": {
+              "projectPath": "C:\\PTV_Remastered_v2\\server_dotnet\\src\\PTV.Core.Zone\\PTV.Core.Zone.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "allWarningsAsErrors": true,
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.300"
+    },
+    "frameworks": {
+      "net9.0": {
+        "targetAlias": "net9.0",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.321/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

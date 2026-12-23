@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>13.0</LangVersion>
+    <AssemblyName>PTV.Core.Gateway</AssemblyName>
+    <RootNamespace>Ptv.Gateway</RootNamespace>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PTV.Core.Shared\PTV.Core.Shared.csproj" />
+    <ProjectReference Include="..\PTV.Core.Zone\PTV.Core.Zone.csproj" />
+  </ItemGroup>
+</Project>

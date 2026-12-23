@@ -1,0 +1,93 @@
+﻿[04:32:02] ======================================================================
+[04:32:02]   PTV Remastered v2 — Clean 3-Core Automated Verification Gate
+[04:32:02] ======================================================================
+[04:32:02] [CORE 1] Building & testing PTV AssetConverter (C++20 /W4 /WX)...
+[04:32:02]   ========================================================
+[04:32:02]     Building PTV_Remastered_v2 AssetConverter (C++20 x64)
+[04:32:02]   ========================================================
+[04:32:03]   [1/2] Compiling ptv_asset_converter.exe ...
+[04:32:03]   SmdParser.cpp
+[04:32:04]   InxParser.cpp
+[04:32:05]   ImageDecoder.cpp
+[04:32:06]   GltfExporter.cpp
+[04:32:07]   GltfValidator.cpp
+[04:32:08]   main.cpp
+[04:32:09]   Generating Code...
+[04:32:13]   [2/2] Compiling ptv_converter_tests.exe ...
+[04:32:13]   SmdParser.cpp
+[04:32:14]   InxParser.cpp
+[04:32:15]   ImageDecoder.cpp
+[04:32:16]   GltfExporter.cpp
+[04:32:18]   GltfValidator.cpp
+[04:32:18]   ConverterTests.cpp
+[04:32:19]   Generating Code...
+[04:32:23]   [OK] Build completed with 0 errors, 0 warnings (/W4 /WX).
+[04:32:26]   [PASS] TC-001 - Source PoC Files Existence & Size Guard (9/9 core PoC source files verified)
+[04:32:26]   [PASS] TC-002 - Exact x86 Binary Struct Layouts (All 19 x86 on-disk structs match byte-for-byte)
+[04:32:26]   [PASS] TC-003 - INX Bit-Shuffle Frame Decoder & Chain Resolution (hopy=5 clips, M1Bip=107 clips)
+[04:32:26]   [PASS] TC-004 - 3ds Max / PT World -> glTF 2.0 Basis & Winding Invariants (Basis det=+1, C*C^-1=I, Z-flip winding proven)
+[04:32:26]   [PASS] TC-005 - Skinning IBM & TRS Decomposition Equivalence with WorldForm (TRS round-trip & glTF skinning match WorldForm within 1e-4m)
+[04:32:26]   [PASS] TC-006 - Exact-Byte Model & SMB Parser (Zero Drift) (5 models/skeletons (82 objects) parsed with 0-byte drift)
+[04:32:26]   [PASS] TC-007 - Exact-Byte Ricarten Stage Parser (EOF Match) (Ricarten 47136 verts, 49923 faces, 380 mats, 0-byte EOF drift)
+[04:32:26]   [PASS] TC-008 - BMP/TGA Decoder -> PNG WIC Encoder Pixel-Exact Round-Trip (7 synthetic + 2 real PTV encrypted textures (A8-BMP/G8-TGA) 100% pixel-exact PNG round-trip)
+[04:32:26]   [PASS] TC-011 - Truncated & Corrupt File Rejection (0 Crash) (12 corrupt/truncated/overflow fuzz payloads rejected cleanly)
+[04:32:26]   [PASS] TC-013 - Corpus Regression Vaccines (INX V1 67084B, SMD Ver 0.66, rPT Reject, Unicode Dir) (INX V1 (67084B, 6 clips) + SMD Ver 0.66 (18 bones, 0 drift) + rPT safe-reject + Hest Unicode safe)
+[04:32:26]   [PASS] TC-017 - Monster Hopy PoC Export, GLB Spec Validation & Determinism (138 tris, 5 bones, 5 anims, h=0.982422m, align=0.985507, deterministic=YES)
+[04:32:26]   [PASS] TC-016 - Fighter Body+Skeleton+Animations & Head PoC Export (complete=1341 High-LOD tris (body=548 + head=793), 64 bones, 12 anims, h=2.05697m)
+[04:32:26]   [PASS] TC-015 - Ricarten Town Stage PoC Visual+Collision Export & Validation (visTris=49923, colTris=49923, tex=300 (missing=19), align=0.99992, upFloor=0.850798, blend=8/380)
+[04:32:26]   [PASS] TC-018 - QA-026 Large-Coordinate Stage (Arena.smd) Exact GLB Bounds Round-Trip (Arena visTris=21770, colTris=21810, align=0.99911, exact min/max IEEE-754 verified)
+[04:32:26]   [PASS] TC-020 - QA-055/064 C++ Memory & Path-Traversal Security (INT32_MIN BMP, '..' Escape, Mat Bomb) (INT32_MIN BMP rejected, '..' texture & INX traversal blocked, 99999-mat bomb rejected)
+[04:32:26]   [PASS] TC-021 - QA-067/068 GLB Deep-JSON Recursion DoS, Negative BufferView & OOB SMD Face Index Defense (5000-depth GLB JSON rejected, negative BV/string min blocked, OOB SMD face skipped safely)
+[04:32:26]   [PASS] TC-022 - QA-088 Second-Order Texture Anchor Traversal, Drive-Relative Escape & U8 Index OOB (Anchor traversal ('field\..\..'), drive-relative 'C:' escape & U8 OOB index all blocked)
+[04:32:26]   
+[04:32:26]   ========================================================
+[04:32:26]   PTV_Remastered_v2 ConverterTests Summary: 17/17 PASSED (0 FAILED)
+[04:32:26]   ========================================================
+[04:32:26] [PASS] CORE 1 — AssetConverter 17/17 PASS!
+[04:32:26] [CORE 2 & 3] Building PTV.Core.sln (Release, TreatWarningsAsErrors)...
+[04:32:26]     Determining projects to restore...
+[04:32:26]     All projects are up-to-date for restore.
+[04:32:27]     PTV.Core.Shared -> C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Shared\bin\Release\netstandard2.1\PTV.Core.Shared.dll
+[04:32:27]     PTV.Core.Zone -> C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\bin\Release\net9.0\PTV.Core.Zone.dll
+[04:32:27]     PTV.Core.Launcher -> C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Launcher\bin\Release\net9.0\PTV.Core.Launcher.dll
+[04:32:27]     PTV.Core.LoadBot -> C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.LoadBot\bin\Release\net9.0\PTV.Core.LoadBot.dll
+[04:32:27]     PTV.Core.VfsPacker -> C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.VfsPacker\bin\Release\net9.0\PTV.Core.VfsPacker.dll
+[04:32:27]     PTV.Core.Gateway -> C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Gateway\bin\Release\net9.0\PTV.Core.Gateway.dll
+[04:32:27]     PTV.Core.Tests -> C:\PTV_Remastered_v2\server_dotnet\tests\PTV.Core.Tests\bin\Release\net9.0\PTV.Core.Tests.dll
+[04:32:27]   
+[04:32:27]   Build succeeded.
+[04:32:27]       0 Warning(s)
+[04:32:27]       0 Error(s)
+[04:32:27]   
+[04:32:27]   Time Elapsed 00:00:01.26
+[04:32:27] [CORE 2 & 3] Running PTV.Core.Tests (TC-V2-01 .. TC-V2-10)...
+[04:32:27]   ======================================================================
+[04:32:27]     PTV Remastered v2 — Clean 3-Core Automated Verification Suite
+[04:32:27]   ======================================================================
+[04:32:27]   [PASS] TC-V2-01: Core World Math (25 PT=1m) & 13 Core Binary Packets Round-Trip (3 ms)
+[04:32:27]   [PASS] TC-V2-02: 1,000 Malformed / Truncated / Oversized / NaN Packet Fuzz Rejection (0 ms)
+[04:32:27]   [PASS] TC-V2-03: O(1) SpatialHashGrid, NaN/Radius DoS Guard & Exact AOI Enter/Leave (0 ghosts) (9 ms)
+[04:32:27]   [PASS] TC-V2-04: 500-Player Clustered Ricarten Plaza Crowd Throttling + Hysteresis (<15ms tick) (58 ms)
+[04:32:27]   [PASS] TC-V2-05: Authoritative Movement Anti-Cheat (Speed, Teleport, NaN, OOB Kick) (0 ms)
+[04:32:27]   [PASS] TC-V2-06: Real TCP 1-Byte Fragmentation, Coalescing, Mobile Resume & Anti-Replay Guard (264 ms)
+[04:32:28]   [PASS] TC-V2-07: TLS 1.3 Transport + TokenBucket Flood + Per-IP Sliding-Window Rate Limit (390 ms)
+[04:32:28]   [PASS] TC-V2-08: Core #3 PTV3 AES-256-CBC + HMAC-SHA256 VFS, Key Rotation & 9-Sig Anti-Crawl (12 ms)
+[04:32:28]   [PASS] TC-V2-09: Core #3 Differential Patcher (Fresh -> 0B No-Op -> Signed Tamper Rollback) (60 ms)
+[04:32:28]   [PASS] TC-V2-10: Clean Modular Plugin Hooks (IZoneGameplayModule + IGatewayPacketHandler) (94 ms)
+[04:32:28]   ======================================================================
+[04:32:28]     PTV.Core.Tests SUMMARY: 10 PASS, 0 FAIL (Total 10)
+[04:32:28]   ======================================================================
+[04:32:28] [CORE 2 STRESS] Launching 2-process 3000-Bot real TCP stress drill (10s)...
+[04:32:28]   Gateway listening on 127.0.0.1:52951
+[04:32:28]   [PTV.LoadBot] Connecting 3000 real TCP bots to 127.0.0.1:52951 (concurrency=250)...
+[04:32:29]   [PTV.LoadBot] Ramp-up finished in 0.55s: AuthOk=3000/3000, Failed=0. Holding active simulation for 10s...
+[04:32:39]   [PTV.LoadBot] Hold complete (10.02s). Disconnecting 3000 bots cleanly...
+[04:32:39]   [PTV.LoadBot] DONE | AuthOk=3000/3000 | UnexpectedDrops=0 | DecodeErr=0 | MovesTx=145957 | SnapshotsRx=165882 | EnterRx=345744 | LeaveRx=112230 | MaxPeersSeen=40 | AvgRTT=0.27ms (Max=32ms)
+[04:32:39]   [STRESS RESULT] PeakCCU=3000 | TickAvg=13.009ms | TickP99=26.528ms | PeakRAM=228.17MB | PostEntities=0
+[04:32:39] [PASS] CORE 2 STRESS — 3000 CCU verified (<20ms avg, <40ms P99, 0 leaks)!
+[04:32:39] [PARITY & CLEAN AUDIT] Verifying SHA-256 parity between Server & Unity Core/Shared...
+[04:32:39] [PASS] Shared Parity: 8/8 SHA-256 identical | Orphan Art PNGs: 0 (Clean)
+[04:32:39] ======================================================================
+[04:32:39]   PTV REMASTERED V2 — ALL 3 CLEAN CORES 100% VERIFIED!
+[04:32:39]   Log: C:\PTV_Remastered_v2\qa_reports\v2_core_verify_20261223_043202.log
+[04:32:39] ======================================================================

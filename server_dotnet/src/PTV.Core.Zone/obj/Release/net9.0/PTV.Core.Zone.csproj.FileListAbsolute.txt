@@ -1,0 +1,15 @@
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\bin\Release\net9.0\PTV.Core.Zone.deps.json
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\bin\Release\net9.0\PTV.Core.Zone.dll
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\bin\Release\net9.0\PTV.Core.Zone.pdb
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\bin\Release\net9.0\PTV.Core.Shared.dll
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\bin\Release\net9.0\PTV.Core.Shared.pdb
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\PTV.Core.Zone.csproj.AssemblyReference.cache
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\PTV.Core.Zone.GeneratedMSBuildEditorConfig.editorconfig
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\PTV.Core.Zone.AssemblyInfoInputs.cache
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\PTV.Core.Zone.AssemblyInfo.cs
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\PTV.Core.Zone.csproj.CoreCompileInputs.cache
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\PTV.Core.EDB70D50.Up2Date
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\PTV.Core.Zone.dll
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\refint\PTV.Core.Zone.dll
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\PTV.Core.Zone.pdb
+C:\PTV_Remastered_v2\server_dotnet\src\PTV.Core.Zone\obj\Release\net9.0\ref\PTV.Core.Zone.dll
